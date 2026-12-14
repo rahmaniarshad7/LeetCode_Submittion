@@ -11,20 +11,25 @@
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        ListNode *temp = head;
-        vector<int> ans;
-        while(temp){
-            ans.push_back(temp ->val);
-            temp = temp ->next;
+       ListNode* prev = nullptr;
+        ListNode* curr = head;
+
+        while(curr != nullptr) {
+
+            // Step 1: Save next node
+            ListNode* next = curr->next;
+
+            // Step 2: Reverse the link
+            curr->next = prev;
+
+            // Step 3: Move prev forward
+            prev = curr;
+
+            // Step 4: Move curr forward
+            curr = next;
         }
 
-        temp = head;
-        int i = ans.size() - 1;
-        while(temp){
-            temp ->val = ans[i];
-            i--;
-            temp = temp ->next;
-        }
-        return head;
+        // Return new head
+        return prev;
     }
 };
