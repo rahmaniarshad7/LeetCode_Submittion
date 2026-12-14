@@ -19,7 +19,7 @@ public:
        }
        temp = head;
        count = count / 2;
-       while(count--){
+       for(int i = 0; i < count; i++){
         temp = temp ->next;
        }
        return temp;
