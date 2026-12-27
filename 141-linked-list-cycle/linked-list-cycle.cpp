@@ -10,14 +10,15 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        ListNode *curr = head;
-        unordered_map<ListNode*, bool> visited;
-        while(curr != nullptr){
-            if(visited[curr] == 1){
+        ListNode *slow = head;
+        ListNode *fast = head;
+        while(fast != nullptr && fast ->next != nullptr){
+            slow = slow ->next;
+            fast = fast ->next ->next;
+
+            if(slow == fast){
                 return 1;
             }
-            visited[curr] = 1;
-            curr = curr ->next;
         }
         return 0;
     }
